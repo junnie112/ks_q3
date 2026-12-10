@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danh sách Khách sạn & Homestay Quận 3</title>
+  <title>Danh sách Khách sạn & Homestay TP. Hồ Chí Minh</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -77,7 +77,7 @@
       color: var(--text);
       transition: border-color 0.2s;
     }
-    input[type="text"] { min-width: 240px; flex: 1; }
+    input[type="text"] { min-width: 220px; flex: 1; }
     input[type="text"]:focus, select:focus { border-color: var(--primary); }
 
     .btn {
@@ -162,12 +162,24 @@
     .badge-count {
       position: absolute;
       top: 12px;
-      left: 56px;
+      left: 58px;
       background: rgba(15, 23, 42, 0.6);
       color: #fff;
       font-size: 0.78rem;
       padding: 4px 9px;
       border-radius: 999px;
+    }
+    .badge-district {
+      position: absolute;
+      bottom: 36px;
+      left: 12px;
+      background: rgba(79, 70, 229, 0.88);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
     }
     .fav-btn {
       position: absolute;
@@ -392,14 +404,22 @@
 <body>
 
   <header>
-    <h1>Danh Sách Khách Sạn & Homestay Quận 3</h1>
-    <p>Tổng hợp 16 lựa chọn lưu trú tại TP. Hồ Chí Minh • Bấm vào địa chỉ để mở chỉ đường Google Maps</p>
+    <h1>Danh Sách Khách Sạn & Homestay TP. Hồ Chí Minh</h1>
+    <p>Tổng hợp 25 lựa chọn lưu trú tại Sài Gòn • Bấm vào địa chỉ để mở chỉ đường Google Maps</p>
   </header>
 
   <div class="container">
     <div class="controls">
       <div class="controls-group">
         <input type="text" id="searchInput" placeholder="Tìm theo tên khách sạn hoặc tên đường..." />
+        <select id="districtFilter">
+          <option value="all">Tất cả khu vực</option>
+          <option value="Quận 3">Quận 3</option>
+          <option value="Quận 1">Quận 1</option>
+          <option value="Bình Thạnh">Quận Bình Thạnh</option>
+          <option value="Phú Nhuận">Quận Phú Nhuận</option>
+          <option value="Bình Tân">Quận Bình Tân</option>
+        </select>
         <select id="priceFilter">
           <option value="all">Tất cả mức giá</option>
           <option value="under400">Dưới 400.000 đ</option>
@@ -407,7 +427,7 @@
           <option value="over500">Trên 500.000 đ</option>
         </select>
         <select id="sortSelect">
-          <option value="default">Sắp xếp: Mặc định (#1 → #16)</option>
+          <option value="default">Sắp xếp: Mặc định (#1 → #25)</option>
           <option value="asc">Giá: Thấp → Cao</option>
           <option value="desc">Giá: Cao → Thấp</option>
         </select>
@@ -419,7 +439,7 @@
     </div>
 
     <div class="stats-bar">
-      <span id="resultCount">Đang hiển thị 16 / 16 chỗ ở</span>
+      <span id="resultCount">Đang hiển thị 25 / 25 chỗ ở</span>
       <span>Mẹo: Bấm vào ảnh để phóng to xem chi tiết phòng</span>
     </div>
 
@@ -431,6 +451,7 @@
           <tr>
             <th>#</th>
             <th>Tên khách sạn / Homestay</th>
+            <th>Khu vực</th>
             <th>Giá tham khảo</th>
             <th>Địa chỉ & Chỉ đường</th>
             <th>Yêu thích</th>
@@ -454,6 +475,7 @@
     const hotelsData = [
       {
         id: 1,
+        district: "Quận 3",
         name: "Khách sạn HÀ NGỌC (HÀ NGỌC HOTEL)",
         address: "52 Nguyễn Bá Tuyển, Phường Bảy Hiền, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 331315,
@@ -461,6 +483,7 @@
       },
       {
         id: 2,
+        district: "Quận 3",
         name: "Nhà trọ Trao đổi ngôn ngữ 1 (Language exchange Hostel 1)",
         address: "386/43/6 Nguyễn Đình Chiểu, Ward 5, District 3, Ho Chi Minh City, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 358205,
@@ -468,6 +491,7 @@
       },
       {
         id: 3,
+        district: "Quận 3",
         name: "Saigon Hideout Quan 3 Apartments",
         address: "Room 3, 456, Vo Van Tan, Ward 5, Vietnam, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 334369,
@@ -475,6 +499,7 @@
       },
       {
         id: 4,
+        district: "Quận 3",
         name: "Noon Riverside - Quận 3 (Noon Riverside - District 3)",
         address: "350/53A Đ. Lê Văn Sỹ, Nhiêu Lộc, 350/53A, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 405982,
@@ -482,6 +507,7 @@
       },
       {
         id: 5,
+        district: "Quận 3",
         name: "Khách sạn Trà My - Trung tâm Sài Gòn (Trà My Hotel-Saigon Central)",
         address: "No. 41, Ly Chinh Thang, Ward 8, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 397549,
@@ -489,6 +515,7 @@
       },
       {
         id: 6,
+        district: "Quận 3",
         name: "Khách sạn Aurora (Aurora Hotel)",
         address: "No. 31, 183A Nam Ky Khoi Nghia, Ward 7, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 409534,
@@ -496,6 +523,7 @@
       },
       {
         id: 7,
+        district: "Quận 3",
         name: "KHÁCH SẠN HILARY 2 Sư Vạn Hạnh (HILARY HOTEL 2 Su Van Hanh)",
         address: "407/19 Su Van Hanh, Bệnh viện nhi đồng 1, Quận 3, Hồ Chí Minh",
         price: 420398,
@@ -503,6 +531,7 @@
       },
       {
         id: 8,
+        district: "Quận 3",
         name: "B&B NaNa",
         address: "237/45 Trần Văn Đang, Phường 11, Quận 3, TP. Hồ Chí Minh, Việt Nam",
         price: 446562,
@@ -510,6 +539,7 @@
       },
       {
         id: 9,
+        district: "Quận 3",
         name: "216 Ga Sai Gon",
         address: "216 Nguyễn Phúc Nguyên, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 466667,
@@ -517,6 +547,7 @@
       },
       {
         id: 10,
+        district: "Quận 3",
         name: "Ho Chi Minh City House Collection by Jasmine Home",
         address: "17C Đặng Văn Ngữ, Phú Nhuận, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 468099,
@@ -524,6 +555,7 @@
       },
       {
         id: 11,
+        district: "Quận 3",
         name: "Breezy House",
         address: "351/7B Le Van Sy Street, The Breezy House, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 475162,
@@ -531,6 +563,7 @@
       },
       {
         id: 12,
+        district: "Quận 3",
         name: "Căn hộ dịch vụ YOUR HOME",
         address: "350/2 Lê Văn Sỹ, Phường Nhiêu Lộc, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 494090,
@@ -538,6 +571,7 @@
       },
       {
         id: 13,
+        district: "Quận 3",
         name: "M Home Sài Gòn",
         address: "384/6 Đ. Lê Văn Sỹ, Phường 14, Quận 3, Hồ Chí Minh",
         price: 568000,
@@ -545,6 +579,7 @@
       },
       {
         id: 14,
+        district: "Quận 3",
         name: "Khách sạn Lalala Inn (Lalala Inn Hotel)",
         address: "No. 19, 115 Trần Quốc Thảo, Ward V, Thi Su, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 504206,
@@ -552,6 +587,7 @@
       },
       {
         id: 15,
+        district: "Quận 3",
         name: "Căn hộ Lý Chính Thắng",
         address: "129/10 Ly Chinh Thang Street, Vo Thi Sau ward, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 530000,
@@ -559,15 +595,89 @@
       },
       {
         id: 16,
+        district: "Quận 3",
         name: "Cozrum Homes Charming Corner",
         address: "453/16 Nguyen Dinh Chieu, Ward 5, District 3, Quận 3, Hồ Chí Minh, Việt Nam",
         price: 533776,
         images: ["images/ks16-1.jpg", "images/ks16-2.jpg", "images/ks16-3.jpg", "images/ks16-4.jpg", "images/ks16-5.jpg"]
+      },
+      {
+        id: 17,
+        district: "Quận 3",
+        name: "Tropical House",
+        address: "413/37A Lê Văn Sỹ, P12, Quận 3, TP. Hồ Chí Minh, Việt Nam",
+        price: 656100,
+        images: ["images/ks17-1.jpg", "images/ks17-2.jpg", "images/ks17-3.jpg", "images/ks17-4.jpg"]
+      },
+      {
+        id: 18,
+        district: "Quận 1",
+        name: "LaLaHome",
+        address: "219/28 Đường Trần Hưng Đạo, Quận 1, 70000 TP. Hồ Chí Minh",
+        price: 495000,
+        images: ["images/ks18-1.jpg", "images/ks18-2.jpg", "images/ks18-3.jpg", "images/ks18-4.jpg"]
+      },
+      {
+        id: 19,
+        district: "Bình Thạnh",
+        name: "Hàng Xanh Stay",
+        address: "378 Đường Xô Viết Nghệ Tĩnh, Quận Bình Thạnh, 70000 TP. Hồ Chí Minh",
+        price: 474660,
+        images: ["images/ks19-1.jpg", "images/ks19-2.jpg", "images/ks19-3.jpg"]
+      },
+      {
+        id: 20,
+        district: "Bình Tân",
+        name: "Bambu Boutique Hotel",
+        address: "213E Đ. Phan Anh, Quận Bình Tân, 700000 TP. Hồ Chí Minh, Việt Nam",
+        price: 489000,
+        images: ["images/ks20-1.jpg", "images/ks20-2.jpg", "images/ks20-3.jpg"]
+      },
+      {
+        id: 21,
+        district: "Bình Thạnh",
+        name: "La Casa Di Dicembre HCMC",
+        address: "2 Đường Trường Sa, Quận Bình Thạnh, TP. Hồ Chí Minh, Việt Nam",
+        price: 510000,
+        images: ["images/ks21-1.jpg", "images/ks21-2.jpg", "images/ks21-3.jpg", "images/ks21-4.jpg"]
+      },
+      {
+        id: 22,
+        district: "Phú Nhuận",
+        name: "Aladdin Hotel",
+        address: "397 Huỳnh Văn Bánh, Phường 11, Quận Phú Nhuận, TP. Hồ Chí Minh, Việt Nam",
+        price: 525000,
+        images: ["images/ks22-1.jpg", "images/ks22-2.jpg", "images/ks22-3.jpg", "images/ks22-4.jpg"]
+      },
+      {
+        id: 23,
+        district: "Quận 1",
+        name: "Luong Huu Khanh Homestay - Centre District 1",
+        address: "23 Lương Hữu Khánh, Quận 1, TP. Hồ Chí Minh, Việt Nam",
+        price: 656019,
+        images: ["images/ks23-1.jpg", "images/ks23-2.jpg", "images/ks23-3.jpg", "images/ks23-4.jpg"]
+      },
+      {
+        id: 24,
+        district: "Phú Nhuận",
+        name: "G Point Homestay",
+        address: "8A Đường Đặng Văn Ngữ, Quận Phú Nhuận, TP. Hồ Chí Minh, Việt Nam",
+        price: 688000,
+        images: ["images/ks24-1.jpg", "images/ks24-2.jpg", "images/ks24-3.jpg", "images/ks24-4.jpg"]
+      },
+      {
+        id: 25,
+        district: "Quận 1",
+        name: "Vika Homestay",
+        address: "18B/70 Nguyễn Thị Minh Khai, Quận 1, TP. Hồ Chí Minh, Việt Nam",
+        price: 596970,
+        images: ["images/ks25-1.jpg", "images/ks25-2.jpg", "images/ks25-3.jpg", "images/ks25-4.jpg"]
       }
     ];
 
     const state = {
       search: "",
+      district: "all",
       priceRange: "all",
       sort: "default",
       onlyFav: false,
@@ -664,12 +774,13 @@
       let list = hotelsData.filter(h => {
         const q = state.search.toLowerCase().trim();
         const matchText = !q || h.name.toLowerCase().includes(q) || h.address.toLowerCase().includes(q);
+        const matchDistrict = state.district === "all" || h.district === state.district;
         let matchPrice = true;
         if (state.priceRange === "under400") matchPrice = h.price < 400000;
         if (state.priceRange === "400to500") matchPrice = h.price >= 400000 && h.price <= 500000;
         if (state.priceRange === "over500") matchPrice = h.price > 500000;
         const matchFav = !state.onlyFav || state.favorites.includes(h.id);
-        return matchText && matchPrice && matchFav;
+        return matchText && matchDistrict && matchPrice && matchFav;
       });
 
       if (state.sort === "asc") list.sort((a, b) => a.price - b.price);
@@ -696,6 +807,7 @@
             <tr>
               <td><strong>#${h.id}</strong></td>
               <td><strong>${h.name}</strong></td>
+              <td style="white-space: nowrap;">${h.district}</td>
               <td style="color: var(--primary); font-weight: 700; white-space: nowrap;">${formatVND(h.price)}</td>
               <td>
                 <a href="${getMapUrl(h)}" target="_blank" rel="noopener" style="color: #334155; text-decoration: underline;">
@@ -730,6 +842,7 @@
               <img id="img-${h.id}" src="${h.images[idx]}" alt="${h.name}" onclick="openLightbox(${h.id})" />
               <span class="badge-id">#${h.id}</span>
               <span class="badge-count" id="count-${h.id}">${idx + 1}/${h.images.length}</span>
+              <span class="badge-district">${h.district}</span>
               <button class="fav-btn ${liked ? 'liked' : ''}" onclick="toggleFav(${h.id})" title="Yêu thích">♥</button>
               <button class="nav-btn nav-prev" onclick="changeSlide(${h.id}, -1)">‹</button>
               <button class="nav-btn nav-next" onclick="changeSlide(${h.id}, 1)">›</button>
@@ -758,6 +871,10 @@
 
     document.getElementById("searchInput").addEventListener("input", e => {
       state.search = e.target.value;
+      render();
+    });
+    document.getElementById("districtFilter").addEventListener("change", e => {
+      state.district = e.target.value;
       render();
     });
     document.getElementById("priceFilter").addEventListener("change", e => {
