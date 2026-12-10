@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách Khách sạn & Homestay Quận 3</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+      color: #fff;
+      padding: 28px 20px 32px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin: -20px auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    input[type="text"], select {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    input[type="text"] { min-width: 240px; flex: 1; }
+    input[type="text"]:focus, select:focus { border-color: var(--primary); }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      display: block;
+    }
+    .badge-id {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .badge-count {
+      position: absolute;
+      top: 12px;
+      left: 56px;
+      background: rgba(15, 23, 42, 0.6);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #94a3b8;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.15s, color 0.15s;
+    }
+    .fav-btn:hover { transform: scale(1.08); }
+    .fav-btn.liked { color: #ef4444; }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: #1e293b;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .carousel:hover .nav-btn { opacity: 1; }
+    .nav-prev { left: 10px; }
+    .nav-next { right: 10px; }
+
+    .dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.active {
+      background: #fff;
+      transform: scale(1.25);
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .hotel-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .price-row {
+      margin-bottom: 12px;
+    }
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .price-unit {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .address-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #475569;
+      text-decoration: none;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .address-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .map-btn:hover { background: #e0e7ff; }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .lb-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+    .lb-caption {
+      position: absolute;
+      bottom: 18px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      background: rgba(0,0,0,0.5);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Danh Sách Khách Sạn & Homestay Quận 3</h1>
+    <p>Tổng hợp 16 lựa chọn lưu trú tại TP. Hồ Chí Minh • Bấm vào địa chỉ để mở chỉ đường Google Maps</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <div class="controls-group">
+        <input type="text" id="searchInput" placeholder="Tìm theo tên khách sạn hoặc tên đường..." />
+        <select id="priceFilter">
+          <option value="all">Tất cả mức giá</option>
+          <option value="under400">Dưới 400.000 đ</option>
+          <option value="400to500">400.000 đ – 500.000 đ</option>
+          <option value="over500">Trên 500.000 đ</option>
+        </select>
+        <select id="sortSelect">
+          <option value="default">Sắp xếp: Mặc định (#1 → #16)</option>
+          <option value="asc">Giá: Thấp → Cao</option>
+          <option value="desc">Giá: Cao → Thấp</option>
+        </select>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn" id="favFilterBtn">♥ Đã thích (<span id="favCount">0</span>)</button>
+        <button class="btn" id="viewToggleBtn">☰ Bảng so sánh</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span id="resultCount">Đang hiển thị 16 / 16 chỗ ở</span>
+      <span>Mẹo: Bấm vào ảnh để phóng to xem chi tiết phòng</span>
+    </div>
+
+    <div class="grid" id="hotelGrid"></div>
+
+    <div class="table-wrap" id="hotelTableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tên khách sạn / Homestay</th>
+            <th>Giá tham khảo</th>
+            <th>Địa chỉ & Chỉ đường</th>
+            <th>Yêu thích</th>
+          </tr>
+        </thead>
+        <tbody id="hotelTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="" alt="Phóng to ảnh phòng" />
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+    const hotelsData = [
+      {
+        id: 1,
+        name: "Khách sạn HÀ NGỌC (HÀ NGỌC HOTEL)",
+        address: "52 Nguyễn Bá Tuyển, Phường Bảy Hiền, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 331315,
+        images: ["images/ks1-1.jpg", "images/ks1-2.jpg", "images/ks1-3.jpg", "images/ks1-4.jpg"]
+      },
+      {
+        id: 2,
+        name: "Nhà trọ Trao đổi ngôn ngữ 1 (Language exchange Hostel 1)",
+        address: "386/43/6 Nguyễn Đình Chiểu, Ward 5, District 3, Ho Chi Minh City, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 358205,
+        images: ["images/ks2-1.jpg", "images/ks2-2.jpg", "images/ks2-3.jpg"]
+      },
+      {
+        id: 3,
+        name: "Saigon Hideout Quan 3 Apartments",
+        address: "Room 3, 456, Vo Van Tan, Ward 5, Vietnam, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 334369,
+        images: ["images/ks3-1.png", "images/ks3-2.png", "images/ks3-3.png", "images/ks3-4.png"]
+      },
+      {
+        id: 4,
+        name: "Noon Riverside - Quận 3 (Noon Riverside - District 3)",
+        address: "350/53A Đ. Lê Văn Sỹ, Nhiêu Lộc, 350/53A, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 405982,
+        images: ["images/ks4-1.jpg", "images/ks4-2.jpg", "images/ks4-3.jpg", "images/ks4-4.jpg"]
+      },
+      {
+        id: 5,
+        name: "Khách sạn Trà My - Trung tâm Sài Gòn (Trà My Hotel-Saigon Central)",
+        address: "No. 41, Ly Chinh Thang, Ward 8, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 397549,
+        images: ["images/ks5-1.jpg", "images/ks5-2.jpg", "images/ks5-3.jpg", "images/ks5-4.jpg"]
+      },
+      {
+        id: 6,
+        name: "Khách sạn Aurora (Aurora Hotel)",
+        address: "No. 31, 183A Nam Ky Khoi Nghia, Ward 7, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 409534,
+        images: ["images/ks6-1.jpg", "images/ks6-2.jpg", "images/ks6-3.jpg"]
+      },
+      {
+        id: 7,
+        name: "KHÁCH SẠN HILARY 2 Sư Vạn Hạnh (HILARY HOTEL 2 Su Van Hanh)",
+        address: "407/19 Su Van Hanh, Bệnh viện nhi đồng 1, Quận 3, Hồ Chí Minh",
+        price: 420398,
+        images: ["images/ks7-1.jpg", "images/ks7-2.jpg", "images/ks7-3.jpg", "images/ks7-4.jpg", "images/ks7-5.jpg", "images/ks7-6.jpg"]
+      },
+      {
+        id: 8,
+        name: "B&B NaNa",
+        address: "237/45 Trần Văn Đang, Phường 11, Quận 3, TP. Hồ Chí Minh, Việt Nam",
+        price: 446562,
+        images: ["images/ks8-1.jpg", "images/ks8-2.jpg", "images/ks8-3.jpg"]
+      },
+      {
+        id: 9,
+        name: "216 Ga Sai Gon",
+        address: "216 Nguyễn Phúc Nguyên, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 466667,
+        images: ["images/ks9-1.png", "images/ks9-2.png", "images/ks9-3.png"]
+      },
+      {
+        id: 10,
+        name: "Ho Chi Minh City House Collection by Jasmine Home",
+        address: "17C Đặng Văn Ngữ, Phú Nhuận, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 468099,
+        images: ["images/ks10-1.jpg", "images/ks10-2.jpg", "images/ks10-3.jpg", "images/ks10-4.jpg"]
+      },
+      {
+        id: 11,
+        name: "Breezy House",
+        address: "351/7B Le Van Sy Street, The Breezy House, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 475162,
+        images: ["images/ks11-1.jpg", "images/ks11-2.jpg", "images/ks11-3.jpg", "images/ks11-4.jpg"]
+      },
+      {
+        id: 12,
+        name: "Căn hộ dịch vụ YOUR HOME",
+        address: "350/2 Lê Văn Sỹ, Phường Nhiêu Lộc, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 494090,
+        images: ["images/ks12-1.jpg", "images/ks12-2.jpg", "images/ks12-3.jpg", "images/ks12-4.jpg"]
+      },
+      {
+        id: 13,
+        name: "M Home Sài Gòn",
+        address: "384/6 Đ. Lê Văn Sỹ, Phường 14, Quận 3, Hồ Chí Minh",
+        price: 568000,
+        images: ["images/ks13-1.jpg", "images/ks13-2.jpg", "images/ks13-3.jpg", "images/ks13-4.jpg", "images/ks13-5.jpg"]
+      },
+      {
+        id: 14,
+        name: "Khách sạn Lalala Inn (Lalala Inn Hotel)",
+        address: "No. 19, 115 Trần Quốc Thảo, Ward V, Thi Su, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 504206,
+        images: ["images/ks14-1.png", "images/ks14-2.png", "images/ks14-3.png"]
+      },
+      {
+        id: 15,
+        name: "Căn hộ Lý Chính Thắng",
+        address: "129/10 Ly Chinh Thang Street, Vo Thi Sau ward, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 530000,
+        images: ["images/ks15-1.jpg", "images/ks15-2.jpg"]
+      },
+      {
+        id: 16,
+        name: "Cozrum Homes Charming Corner",
+        address: "453/16 Nguyen Dinh Chieu, Ward 5, District 3, Quận 3, Hồ Chí Minh, Việt Nam",
+        price: 533776,
+        images: ["images/ks16-1.jpg", "images/ks16-2.jpg", "images/ks16-3.jpg", "images/ks16-4.jpg", "images/ks16-5.jpg"]
+      }
+    ];
+
+    const state = {
+      search: "",
+      priceRange: "all",
+      sort: "default",
+      onlyFav: false,
+      tableView: false,
+      favorites: JSON.parse(localStorage.getItem("q3_hotel_favs") || "[]"),
+      slideIndex: {}
+    };
+
+    hotelsData.forEach(h => state.slideIndex[h.id] = 0);
+
+    function formatVND(num) {
+      return num.toLocaleString("vi-VN") + " đ";
+    }
+
+    function getMapUrl(hotel) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.name + " " + hotel.address)}`;
+    }
+
+    function toggleFav(id) {
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(x => x !== id);
+      } else {
+        state.favorites.push(id);
+      }
+      localStorage.setItem("q3_hotel_favs", JSON.stringify(state.favorites));
+      render();
+    }
+
+    function changeSlide(id, delta) {
+      const hotel = hotelsData.find(h => h.id === id);
+      const total = hotel.images.length;
+      state.slideIndex[id] = (state.slideIndex[id] + delta + total) % total;
+      updateCardImage(id);
+    }
+
+    function setSlide(id, idx) {
+      state.slideIndex[id] = idx;
+      updateCardImage(id);
+    }
+
+    function updateCardImage(id) {
+      const hotel = hotelsData.find(h => h.id === id);
+      const idx = state.slideIndex[id];
+      const imgEl = document.getElementById(`img-${id}`);
+      const countEl = document.getElementById(`count-${id}`);
+      const dotsEl = document.getElementById(`dots-${id}`);
+
+      if (imgEl) imgEl.src = hotel.images[idx];
+      if (countEl) countEl.textContent = `${idx + 1}/${hotel.images.length}`;
+      if (dotsEl) {
+        [...dotsEl.children].forEach((dot, i) => {
+          dot.classList.toggle("active", i === idx);
+        });
+      }
+    }
+
+    // Lightbox
+    let lbHotel = null;
+    let lbIdx = 0;
+
+    function openLightbox(id) {
+      lbHotel = hotelsData.find(h => h.id === id);
+      lbIdx = state.slideIndex[id] || 0;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function renderLightbox() {
+      if (!lbHotel) return;
+      document.getElementById("lbImg").src = lbHotel.images[lbIdx];
+      document.getElementById("lbCaption").textContent = `#${lbHotel.id} ${lbHotel.name} (${lbIdx + 1}/${lbHotel.images.length})`;
+    }
+
+    document.getElementById("lbClose").onclick = () => document.getElementById("lightbox").classList.remove("open");
+    document.getElementById("lightbox").onclick = (e) => {
+      if (e.target.id === "lightbox") document.getElementById("lightbox").classList.remove("open");
+    };
+    document.getElementById("lbPrev").onclick = () => {
+      lbIdx = (lbIdx - 1 + lbHotel.images.length) % lbHotel.images.length;
+      renderLightbox();
+    };
+    document.getElementById("lbNext").onclick = () => {
+      lbIdx = (lbIdx + 1) % lbHotel.images.length;
+      renderLightbox();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+      if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    });
+
+    function getFilteredHotels() {
+      let list = hotelsData.filter(h => {
+        const q = state.search.toLowerCase().trim();
+        const matchText = !q || h.name.toLowerCase().includes(q) || h.address.toLowerCase().includes(q);
+        let matchPrice = true;
+        if (state.priceRange === "under400") matchPrice = h.price < 400000;
+        if (state.priceRange === "400to500") matchPrice = h.price >= 400000 && h.price <= 500000;
+        if (state.priceRange === "over500") matchPrice = h.price > 500000;
+        const matchFav = !state.onlyFav || state.favorites.includes(h.id);
+        return matchText && matchPrice && matchFav;
+      });
+
+      if (state.sort === "asc") list.sort((a, b) => a.price - b.price);
+      if (state.sort === "desc") list.sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function render() {
+      const list = getFilteredHotels();
+      document.getElementById("favCount").textContent = state.favorites.length;
+      document.getElementById("resultCount").textContent = `Đang hiển thị ${list.length} / ${hotelsData.length} chỗ ở`;
+      document.getElementById("favFilterBtn").classList.toggle("active", state.onlyFav);
+      document.getElementById("viewToggleBtn").classList.toggle("active", state.tableView);
+
+      const grid = document.getElementById("hotelGrid");
+      const tableWrap = document.getElementById("hotelTableWrap");
+
+      if (state.tableView) {
+        grid.style.display = "none";
+        tableWrap.style.display = "block";
+        document.getElementById("hotelTableBody").innerHTML = list.map(h => {
+          const liked = state.favorites.includes(h.id);
+          return `
+            <tr>
+              <td><strong>#${h.id}</strong></td>
+              <td><strong>${h.name}</strong></td>
+              <td style="color: var(--primary); font-weight: 700; white-space: nowrap;">${formatVND(h.price)}</td>
+              <td>
+                <a href="${getMapUrl(h)}" target="_blank" rel="noopener" style="color: #334155; text-decoration: underline;">
+                  📍 ${h.address}
+                </a>
+              </td>
+              <td>
+                <button class="btn" onclick="toggleFav(${h.id})" style="color: ${liked ? '#ef4444' : '#64748b'};">
+                  ${liked ? '♥ Đã thích' : '♡ Thích'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+        return;
+      }
+
+      grid.style.display = "grid";
+      tableWrap.style.display = "none";
+
+      grid.innerHTML = list.map(h => {
+        const idx = state.slideIndex[h.id] || 0;
+        const liked = state.favorites.includes(h.id);
+        const mapUrl = getMapUrl(h);
+        const dotsHtml = h.images.map((_, i) =>
+          `<span class="dot ${i === idx ? 'active' : ''}" onclick="setSlide(${h.id}, ${i})"></span>`
+        ).join("");
+
+        return `
+          <div class="card">
+            <div class="carousel">
+              <img id="img-${h.id}" src="${h.images[idx]}" alt="${h.name}" onclick="openLightbox(${h.id})" />
+              <span class="badge-id">#${h.id}</span>
+              <span class="badge-count" id="count-${h.id}">${idx + 1}/${h.images.length}</span>
+              <button class="fav-btn ${liked ? 'liked' : ''}" onclick="toggleFav(${h.id})" title="Yêu thích">♥</button>
+              <button class="nav-btn nav-prev" onclick="changeSlide(${h.id}, -1)">‹</button>
+              <button class="nav-btn nav-next" onclick="changeSlide(${h.id}, 1)">›</button>
+              <div class="dots" id="dots-${h.id}">${dotsHtml}</div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h2 class="hotel-name">${h.name}</h2>
+                <div class="price-row">
+                  <span class="price">${formatVND(h.price)}</span>
+                  <span class="price-unit">/ đêm (tham khảo)</span>
+                </div>
+                <a class="address-link" href="${mapUrl}" target="_blank" rel="noopener" title="Xem trên Google Maps">
+                  <span>📍</span>
+                  <span>${h.address}</span>
+                </a>
+              </div>
+              <div class="card-footer">
+                <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener">Mở Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById("priceFilter").addEventListener("change", e => {
+      state.priceRange = e.target.value;
+      render();
+    });
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
+    document.getElementById("favFilterBtn").addEventListener("click", () => {
+      state.onlyFav = !state.onlyFav;
+      render();
+    });
+    document.getElementById("viewToggleBtn").addEventListener("click", () => {
+      state.tableView = !state.tableView;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
